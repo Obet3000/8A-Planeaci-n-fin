@@ -8,7 +8,6 @@ build/
 .tmp/
 .npm-cache/
 .env*
-!.env.example
 backend/public/uploads/*
 !backend/public/uploads/.gitkeep
 backend/types/generated/

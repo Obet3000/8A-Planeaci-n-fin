@@ -37,10 +37,10 @@ En otra terminal, desde la raíz del proyecto:
 ```powershell
 cd frontend
 npm.cmd ci
-Copy-Item .env.example .env.local
+New-Item -ItemType File .env.local
 ```
 
-En `frontend/.env.local`, pega el token junto a `STRAPI_API_TOKEN=`. Luego arranca Next.js.
+En `frontend/.env.local`, configura localmente las variables que necesite tu instalación. Para guardar presupuestos en Strapi, agrega `STRAPI_API_TOKEN=` y pega el token después del signo igual. No compartas ni subas este archivo. Luego arranca Next.js.
 
 ```powershell
 npm.cmd run dev

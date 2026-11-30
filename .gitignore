@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.strapi/
+.strapi-updater.json
+dist/
+build/
+.cache/
+.tmp/
+.npm-cache/
+.env*
+!.env.example
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+backend/types/generated/

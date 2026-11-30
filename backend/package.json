@@ -1,0 +1,18 @@
+{
+  "name": "planeacion-backend",
+  "private": true,
+  "scripts": {
+    "develop": "strapi develop",
+    "build": "strapi build",
+    "start": "strapi start",
+    "configurar": "node configurar.cjs"
+  },
+  "dependencies": {
+    "@strapi/strapi": "^5.0.0",
+    "better-sqlite3": "^12.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0",
+    "styled-components": "^6.1.0"
+  }
+}

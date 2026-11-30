@@ -1,0 +1,201 @@
+﻿<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de usuario · Planeación financiera 8A SDM</title>
+  <style>
+    :root { color: #26163a; background: #f1eaf7; font: 16px/1.5 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 51rem; margin: 0 auto; padding: 0 1rem 2rem; }
+    .acciones { max-width: 49rem; margin: 1rem auto; padding: 0 1rem; text-align: right; }
+    button { font: inherit; color: white; background: #681992; border: 0; border-radius: .4rem; padding: .5rem .8rem; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #8d44b9; outline-offset: 3px; }
+    .pagina { background: white; padding: 2rem 2.3rem; margin-bottom: 1rem; border: 1px solid #d9c9e6; border-radius: .55rem; }
+    .portada { min-height: 34rem; display: flex; flex-direction: column; justify-content: center; color: white; background: linear-gradient(150deg, #241136, #501575 75%, #702696); padding: 3rem; }
+    .portada h1 { color: white; font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.06; margin: 1.5rem 0 .6rem; }
+    .marca { align-self: start; font-weight: 750; background: #7938e4; border-radius: .45rem; padding: .4rem .75rem; }
+    .subtitulo { font-size: 1.25rem; margin: 0 0 2rem; color: #f0e0f8; }
+    .portada .resumen { max-width: 25rem; color: #f0e0f8; }
+    h2, h3 { color: #481486; line-height: 1.2; }
+    h2 { margin: 0 0 .7rem; font-size: 1.65rem; }
+    h3 { margin: 1.1rem 0 .35rem; font-size: 1.12rem; }
+    p { margin: .45rem 0 .75rem; }
+    ol, ul { padding-left: 1.35rem; margin: .45rem 0 .85rem; }
+    li { margin: .35rem 0; }
+    a { color: #622087; }
+    .indice { list-style: none; padding: 0; }
+    .indice a { display: flex; gap: 1rem; justify-content: space-between; padding: .45rem .15rem; border-bottom: 1px solid #e8dced; text-decoration: none; }
+    .indice a:hover { text-decoration: underline; }
+    .nota { background: #f4ebfa; border-left: .2rem solid #7938b2; padding: .55rem .75rem; margin: .75rem 0; }
+    figure { margin: .8rem 0; break-inside: avoid; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #d9c9e6; border-radius: .35rem; }
+    figcaption { font-size: .87rem; color: #523b65; margin-top: .3rem; }
+    dl { margin: .7rem 0; }
+    dt { font-weight: 700; color: #481486; margin-top: .7rem; }
+    dd { margin: .1rem 0 .55rem; }
+    @media (max-width: 40rem) { .pagina { padding: 1.3rem; } }
+    @page { size: A4; margin: 17mm 17mm 19mm; @bottom-left { content: "8A SDM · Manual de usuario"; color: #523b65; font-size: 9pt; } @bottom-right { content: counter(page); color: #523b65; font-size: 9pt; } }
+    @page portada { @bottom-left { content: none; } @bottom-right { content: none; } }
+    @media print {
+      :root { background: white; font-size: 11pt; print-color-adjust: exact; }
+      .acciones { display: none; }
+      main { max-width: none; padding: 0; }
+      .pagina { border: 0; border-radius: 0; margin: 0; padding: 0; break-before: page; }
+      .portada { page: portada; break-before: auto; padding: 17mm; min-height: 245mm; }
+      h2, h3, dt { break-after: avoid; }
+      figure img { max-height: 125mm; object-fit: contain; }
+    }
+  </style>
+</head>
+<body>
+  <div class="acciones"><button type="button" onclick="window.print()">Imprimir o guardar en PDF</button></div>
+  <main>
+    <header class="pagina portada">
+      <span class="marca">8A SDM</span>
+      <h1>Manual de usuario</h1>
+      <p class="subtitulo">Sistema de planeación financiera</p>
+      <p class="resumen">Guía para capturar presupuestos, consultar cédulas mensuales y exportar el estado de resultados.</p>
+    </header>
+
+    <section class="pagina" id="inicio">
+      <h2>Índice</h2>
+      <nav aria-label="Índice del manual">
+        <ol class="indice">
+          <li><a href="#inicio">1. Primeros pasos</a></li>
+          <li><a href="#historial">2. Cargar ventas de Ego Refacciones</a></li>
+          <li><a href="#captura">3. Capturar y guardar el presupuesto</a></li>
+          <li><a href="#cedulas">4. Consultar las cédulas</a></li>
+          <li><a href="#resultados">5. Revisar y exportar resultados</a></li>
+          <li><a href="#ayuda">6. Solución de problemas y términos</a></li>
+        </ol>
+      </nav>
+      <h2>1. Primeros pasos</h2>
+      <p>El sistema proyecta ventas, compras, costos y gastos para un ejercicio. Presenta los cálculos de enero a diciembre y un resumen anual. Los importes se muestran en pesos mexicanos (MXN).</p>
+      <h3>Abrir la aplicación</h3>
+      <p>Con los servicios del proyecto en funcionamiento, abre <a href="http://127.0.0.1:3000">http://127.0.0.1:3000</a>. Las instrucciones de arranque están en el archivo README.</p>
+      <p>Al entrar, el sistema muestra el último ejercicio guardado. Si todavía no se ha guardado un presupuesto, aparece el ejemplo de 2026, con ventas históricas de 2024 y 2025. El tercer año se completa al crear el ejercicio siguiente.</p>
+      <h3>Ubicar las secciones</h3>
+      <ul>
+        <li><strong>Captura de datos</strong> reúne los datos que puedes editar.</li>
+        <li><strong>Cédulas</strong> muestra los cálculos por marca y los importes consolidados.</li>
+        <li><strong>Estado de resultados</strong> reúne ventas, costos, gastos y utilidad de operación.</li>
+      </ul>
+    </section>
+
+    <section class="pagina" id="historial">
+      <h2>2. Cargar ventas de Ego Refacciones</h2>
+      <ol>
+        <li>Indica el año que quieres presupuestar en <strong>Ejercicio</strong> y abre <strong>Captura de datos</strong>. Si necesitas conservar el borrador actual, guárdalo antes de importar.</li>
+        <li>Presiona <strong>Cargar datos</strong> y espera el mensaje que indica cuántas marcas se cargaron.</li>
+        <li>Abre cada marca y revisa las unidades vendidas por mes, el <strong>Precio unitario (MXN)</strong> y el <strong>Costo unitario (MXN)</strong>. Completa los inventarios y ajusta los supuestos para el ejercicio.</li>
+        <li>Consulta el resultado en <strong>Cédulas</strong> o <strong>Estado de resultados</strong>. Cuando termines, presiona <strong>Guardar presupuesto</strong>.</li>
+      </ol>
+      <h3>Qué datos carga el sistema</h3>
+      <p>La carga usa los dos años de historial cerrado más recientes disponibles en Ego Refacciones. Ambos deben estar entre los tres años anteriores al <strong>Ejercicio</strong> elegido. El sistema incluye solamente las marcas con unidades vendidas en los 12 meses de ambos años. El año restante queda en blanco y puedes completarlo en la captura.</p>
+      <p>El historial importado sustituye la lista de marcas y sus ventas mensuales en el borrador. El sistema propone precios y costos unitarios promedio ponderados por las unidades que tienen datos de precio o costo. Para las marcas nuevas, el inventario inicial y el inventario final deseado empiezan en cero.</p>
+      <p class="nota">La carga modifica el borrador en pantalla. Los datos se registran en Strapi cuando presionas <strong>Guardar presupuesto</strong> y aparece la confirmación.</p>
+    </section>
+
+    <section class="pagina" id="captura">
+      <h2>3. Capturar y guardar el presupuesto</h2>
+      <ol>
+        <li>Indica el año en <strong>Ejercicio</strong> y abre <strong>Captura de datos</strong>.</li>
+        <li>Abre cada marca y registra las unidades vendidas por mes de los tres años anteriores disponibles. En el ejemplo inicial de 2026, 2023 es opcional; al crear 2027, el presupuesto proyectado de 2026 pasa a formar parte del historial. La tabla se puede desplazar horizontalmente para llegar a diciembre.</li>
+        <li>Captura el precio de venta, el costo de compra, el inventario inicial y el inventario final deseado por marca.</li>
+        <li>En <strong>Gastos de venta</strong> y <strong>Gastos de administración</strong>, registra los gastos mensuales. Captura la comisión de cada mes y el porcentaje de publicidad. Usa cero si un gasto no corresponde.</li>
+        <li>Presiona <strong>Guardar presupuesto</strong> y espera el mensaje «Presupuesto guardado».</li>
+      </ol>
+      <p>El campo <strong>Ejercicio</strong> cambia el año del borrador actual y las etiquetas de su historial. Al recargar la aplicación se abre el último presupuesto guardado.</p>
+      <h3>Restaurar el ejemplo del Excel</h3>
+      <p>En <strong>Captura de datos</strong>, presiona <strong>Restaurar datos del Excel</strong> y confirma si quieres sustituir el borrador actual por el ejemplo de 2026. Guarda primero cualquier captura que quieras conservar.</p>
+      <h3>Generar el presupuesto del siguiente ejercicio</h3>
+      <ol>
+        <li>Abre el ejercicio guardado que quieres usar como punto de partida. Si hiciste cambios, guárdalos primero.</li>
+        <li>Presiona <strong>Nuevo ejercicio desde este presupuesto</strong> y confirma la creación.</li>
+        <li>El sistema abre un borrador para el año siguiente. Copia precios, costos, inventario final deseado, gastos mensuales y porcentajes del presupuesto actual; propone como inventario inicial el inventario final calculado.</li>
+        <li>La demanda proyectada del ejercicio actual pasa al historial como el año más reciente. Por ejemplo, al generar 2027 desde 2026, la proyección toma en cuenta 2024, 2025 y 2026.</li>
+        <li>Revisa y ajusta los datos en <strong>Captura de datos</strong>; las cédulas y el estado de resultados se recalculan. Cuando estés conforme, presiona <strong>Guardar presupuesto</strong> y espera el mensaje «Presupuesto guardado».</li>
+      </ol>
+      <p class="nota">El nuevo ejercicio queda como borrador. Guárdalo antes de cerrar o recargar la aplicación. Los ejercicios anteriores se conservan.</p>
+      <figure>
+        <img src="captura_datos_manual.png" alt="Borrador 2027 con el botón para generar el siguiente ejercicio y los historiales de 2024, 2025 y 2026">
+        <figcaption>Captura del borrador 2027. Desde esta pantalla puedes generar el siguiente ejercicio y revisar el historial por marca.</figcaption>
+      </figure>
+      <p class="nota">Las cédulas se recalculan al editar un campo válido. Guarda antes de cerrar o recargar la aplicación para conservar los cambios.</p>
+    </section>
+
+    <section class="pagina" id="cedulas">
+      <h2>4. Consultar las cédulas</h2>
+      <p>Abre <strong>Cédulas</strong> y selecciona una <strong>Marca</strong>. Las tablas muestran los 12 meses y la columna anual. Los gastos y costos consolidados abarcan todas las marcas del presupuesto.</p>
+      <h3>Cálculo de la demanda estimada</h3>
+      <p>La proyección aplica al año más reciente el promedio de los crecimientos anuales disponibles entre los tres años históricos. Las unidades se distribuyen por mes con la proporción mensual acumulada de esos años. Si no hay datos para un año o la base de crecimiento es cero, se omite ese crecimiento.</p>
+      <figure>
+        <img src="demanda_motorola.png" alt="Proyección de demanda 2027 para Motorola con los históricos de 2024, 2025 y 2026">
+        <figcaption>Demanda estimada de Motorola para 2027. La tabla compara los tres años históricos y distribuye el pronóstico por mes.</figcaption>
+      </figure>
+      <h3>Cédula de abastecimiento</h3>
+      <p>El sistema suma las ventas proyectadas y el inventario final deseado, y resta las existencias iniciales para calcular las compras necesarias. Si ya hay mercancía suficiente, las compras del mes son cero.</p>
+      <p>En la columna <strong>Anual</strong> puedes revisar el inventario promedio estimado, la rotación proyectada y los días de inventario. El promedio toma las existencias iniciales del ejercicio y las existencias finales de diciembre. La rotación divide las ventas proyectadas en unidades entre ese promedio, y los días de inventario dividen 365 entre la rotación.</p>
+      <figure>
+        <img src="abastecimiento_motorola.png" alt="Inventario inicial, final deseado y compras para Motorola">
+        <figcaption>Abastecimiento de Motorola por mes y total anual.</figcaption>
+      </figure>
+      <h3>Ingresos, costos y gastos</h3>
+      <ul>
+        <li><strong>Cédula de ingresos.</strong> Unidades proyectadas por precio de venta.</li>
+        <li><strong>Presupuesto de compras.</strong> Compras necesarias en unidades por costo unitario de cada marca.</li>
+        <li><strong>Cédula de costos.</strong> Inventario inicial más compras menos inventario final.</li>
+        <li><strong>Cédulas de gastos.</strong> Importe mensual de venta y administración por concepto. Los gastos de venta incluyen comisiones y publicidad.</li>
+      </ul>
+    </section>
+
+    <section class="pagina" id="resultados">
+      <h2>5. Revisar y exportar resultados</h2>
+      <p>Abre <strong>Estado de resultados</strong>. Consulta las ventas, el costo de ventas, la utilidad bruta, los gastos y la utilidad de operación. Usa la columna <strong>Anual</strong> para revisar el ejercicio completo.</p>
+      <figure>
+        <img src="estado_resultados.png" alt="Estado de resultados de enero a diciembre con columna anual">
+        <figcaption>Estado de resultados presupuestado del ejercicio 2026.</figcaption>
+      </figure>
+      <h3>Interpretar los indicadores</h3>
+      <ul>
+        <li><strong>Utilidad bruta.</strong> Ventas menos costo de ventas.</li>
+        <li><strong>Utilidad de operación.</strong> Utilidad bruta menos gastos de venta y administración.</li>
+        <li><strong>Margen de operación.</strong> Utilidad de operación dividida entre ventas y expresada como porcentaje.</li>
+      </ul>
+      <h3>Descargar o imprimir</h3>
+      <ol>
+        <li>Abre <strong>Estado de resultados</strong> o <strong>Cédulas</strong>.</li>
+        <li>Selecciona <strong>Descargar CSV</strong> para abrir los datos en Excel. El CSV de cédulas incluye los cuadros de la marca seleccionada y las tablas consolidadas.</li>
+        <li>Selecciona <strong>Imprimir / PDF</strong> y elige la impresora o la opción de guardar como PDF en el navegador.</li>
+      </ol>
+    </section>
+
+    <section class="pagina" id="ayuda">
+      <h2>6. Solución de problemas y términos</h2>
+      <dl>
+        <dt>La conexión con Ego Refacciones está pendiente de configurar</dt>
+        <dd>Pide a la persona responsable del sistema que revise la conexión con AppSheet. Mientras tanto, puedes ingresar las ventas en <strong>Captura de datos</strong>.</dd>
+        <dt>La carga indica que faltan dos años completos compatibles</dt>
+        <dd>Comprueba que los dos años cerrados más recientes del historial estén entre los tres años previos al ejercicio y que alguna marca tenga ventas en todos los meses de ambos años. Si cambiaste el borrador durante la consulta, presiona <strong>Cargar datos</strong> nuevamente.</dd>
+        <dt>La dirección local no abre</dt>
+        <dd>Verifica que el frontend esté en ejecución y vuelve a abrir 127.0.0.1:3000. Consulta los comandos de arranque en el README.</dd>
+        <dt>No aparece la confirmación al guardar</dt>
+        <dd>Revisa que el backend esté en ejecución y que los campos obligatorios contengan valores válidos. Intenta guardar nuevamente cuando se restablezca la conexión.</dd>
+        <dt>Faltan meses en pantalla</dt>
+        <dd>Desplaza horizontalmente la tabla. La última columna del estado de resultados y las cédulas muestra el total anual.</dd>
+        <dt>La proyección baja al subir las unidades del primer año</dt>
+        <dd>El primer año es la base de comparación. Si aumenta y el año siguiente se mantiene igual, la tasa de crecimiento puede bajar.</dd>
+      </dl>
+      <h3>Términos de uso frecuente</h3>
+      <dl>
+        <dt>Ejercicio</dt><dd>Año para el cual se prepara el presupuesto.</dd>
+        <dt>Demanda estimada</dt><dd>Unidades que se espera vender en el ejercicio.</dd>
+        <dt>Inventario objetivo</dt><dd>Unidades que se desea tener disponibles al finalizar el mes.</dd>
+        <dt>CSV</dt><dd>Archivo de datos tabulares que se puede abrir en Excel.</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

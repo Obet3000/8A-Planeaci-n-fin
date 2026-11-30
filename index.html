@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planeación financiera · 8A SDM</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="calculos.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><span class="marca" aria-hidden="true">8A</span><span>Planeación financiera <small>8A SDM</small></span></header>
+  <main>
+    <div class="titulo"><div><h1>Presupuesto anual</h1><p>Captura tus datos y consulta las cédulas y el estado de resultados.</p></div><label>Ejercicio <input id="year" type="number" min="1902" max="9999" step="1" required></label></div>
+    <section id="indicadores" aria-label="Resumen anual"></section>
+    <nav aria-label="Secciones del presupuesto">
+      <button data-tab="resultado" aria-pressed="true">Estado de resultados</button>
+      <button data-tab="captura" aria-pressed="false">Captura de datos</button>
+      <button data-tab="cedulas" aria-pressed="false">Cédulas</button>
+      <button data-tab="balance" aria-pressed="false">Balance general</button>
+    </nav>
+    <section id="contenido"></section>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
